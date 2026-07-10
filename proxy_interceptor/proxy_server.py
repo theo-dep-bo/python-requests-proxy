@@ -15,28 +15,23 @@ class ProxyHandler(BaseHTTPRequestHandler):
         """Handle POST requests."""
         host = self.headers.get('Host', '')
         
-        if 'example.com' in host:
-            # Read request body
-            content_length = int(self.headers.get('Content-Length', 0))
-            body = self.rfile.read(content_length)
-            
-            try:
-                data = json.loads(body.decode('utf-8'))
-                string_value = data.get('data', '')
-                print(f"Intercepted: {string_value}")
-            except json.JSONDecodeError:
-                print(f"Intercepted (raw): {body.decode('utf-8', errors='ignore')}")
-            
-            # Send fake response
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json')
-            self.end_headers()
-            response = {"response": "ok"}
-            self.wfile.write(json.dumps(response).encode('utf-8'))
-        else:
-            # Not example.com, return error
-            self.send_response(404)
-            self.end_headers()
+        # Intercept all requests
+        content_length = int(self.headers.get('Content-Length', 0))
+        body = self.rfile.read(content_length)
+        
+        try:
+            data = json.loads(body.decode('utf-8'))
+            string_value = data.get('data', '')
+            print(f"Intercepted [{host}]: {string_value}")
+        except json.JSONDecodeError:
+            print(f"Intercepted [{host}] (raw): {body.decode('utf-8', errors='ignore')}")
+        
+        # Send fake response
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.end_headers()
+        response = {"response": "ok"}
+        self.wfile.write(json.dumps(response).encode('utf-8'))
 
 
 class ProxyServer:
