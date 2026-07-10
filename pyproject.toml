@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-requests-proxy"
+version = "0.1.0"
+description = "CLI app with HTTP proxy interceptor"
+requires-python = ">=3.8"
+dependencies = [
+    "requests>=2.31.0",
+    "click>=8.1.0",
+]
+
+[project.scripts]
+send-string = "send_string.cli:main"
+proxy-interceptor = "proxy_interceptor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["send_string*", "proxy_interceptor*"]
